@@ -6,6 +6,9 @@ import ServicesPage from "../pages/ServicesPage";
 import EmployersPage from "../pages/EmployersPage";
 import ContactPage from "../pages/ContactPage";
 import NotFound from "../pages/NotFound";
+import { getRouterBasename } from "../utils/routerBasename";
+
+const basename = getRouterBasename();
 
 export const router = createBrowserRouter(
   [
@@ -22,5 +25,5 @@ export const router = createBrowserRouter(
       ],
     },
   ],
-  { basename: "/crescat-website" }
+  basename ? { basename } : undefined
 );
