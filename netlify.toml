@@ -5,6 +5,13 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Serve real asset files first — do not rewrite JS/CSS to index.html (fixes MIME type errors)
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
