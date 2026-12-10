@@ -21,7 +21,7 @@ const markets = [
 
 const rotatingLines = [
   "for jobs overseas.",
-  "for Europe and the Middle East.",
+  "for employers worldwide.",
   "for licensed hiring abroad.",
   "for roles that need people on site.",
 ];
