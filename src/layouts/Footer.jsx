@@ -1,144 +1,138 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  MapPinIcon,
-  EnvelopeIcon,
-  PhoneIcon,
-  ArrowUpRightIcon,
-} from "@heroicons/react/24/outline";
+import { motion, useReducedMotion } from "framer-motion";
+import { MapPinIcon, EnvelopeIcon, PhoneIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import Logo from "../components/common/Logo";
 import { siteContent } from "../data/siteContent";
-import { easePremium } from "../utils/motion";
+import { easePremium, fadeUp, staggerContainer } from "../utils/motion";
+
+const FooterLink = ({ to, children }) => (
+  <Link to={to} className="group inline-flex items-center gap-2 text-sm text-white/70 transition-colors duration-300 hover:text-white">
+    <span className="h-px w-0 bg-[#E10600] transition-all duration-300 group-hover:w-3" />
+    {children}
+  </Link>
+);
 
 const Footer = () => {
-  const { contact, nav, company, stats } = siteContent;
+  const reduce = useReducedMotion();
+  const { contact, nav, company } = siteContent;
   const year = new Date().getFullYear();
+  const hover = reduce ? undefined : { x: 4 };
 
   return (
-    <footer className="relative bg-[#0A0A0A] text-white overflow-hidden">
-      <div className="footer-accent" />
-      <div className="absolute inset-0 hero-grain opacity-[0.12] pointer-events-none" aria-hidden />
-      <div className="absolute top-0 right-0 w-[min(100%,28rem)] h-[min(100%,20rem)] bg-[radial-gradient(ellipse_at_top_right,rgba(228,39,31,0.14),transparent_70%)] pointer-events-none" />
+    <footer className="relative overflow-hidden bg-[#111111] text-white">
+      <div className="hero-grain pointer-events-none absolute inset-0 opacity-[0.14]" aria-hidden />
+      <motion.div
+        className="h-1 origin-left bg-[#E10600]"
+        initial={reduce ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: easePremium }}
+      />
 
-      {/* Stats strip */}
-      <div className="relative border-b border-white/[0.08]">
-        <div className="container-custom py-8 sm:py-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease: easePremium }}
-                className="text-center sm:text-left border-white/[0.06] odd:border-r even:lg:border-r lg:[&:not(:last-child)]:border-r lg:pr-6"
-              >
-                <p className="stat-value text-[#E4271F]">{stat.value}</p>
-                <p className="stat-label !text-white/50 !mt-2">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
+      <div className="relative border-b border-white/10">
+        <div className="container-custom flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between md:py-14">
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <p className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#E10600]">Start a hire</p>
+            <h2 className="mt-3 max-w-lg text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight text-white">
+              Talk to the Kochi desk.
+            </h2>
+          </motion.div>
+          <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <Link
+              to="/contact"
+              className="btn-red btn-shine inline-flex items-center gap-2 px-6 py-3.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em]"
+            >
+              Get in touch
+              <ArrowRightIcon className="h-4 w-4" />
+            </Link>
+          </motion.div>
         </div>
       </div>
 
-      <div className="container-custom relative pt-12 sm:pt-14 pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8 mb-12 sm:mb-14">
-          <div className="lg:col-span-4 min-w-0">
-            <Logo light className="mb-4" />
-            <p className="font-['Montserrat'] text-[0.65rem] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">
-              {company.name}
-            </p>
-            <p className="text-sm text-white/55 leading-relaxed mb-6 max-w-sm">{company.tagline}</p>
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#E4271F]/10 border border-[#E4271F]/30 text-[0.625rem] font-['Montserrat'] font-bold uppercase tracking-[0.18em] text-[#E4271F]">
-              {company.badge}
-            </span>
-          </div>
+      <motion.div
+        variants={staggerContainer(0.08, 0.05)}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-40px" }}
+        className="container-custom relative grid gap-10 py-14 lg:grid-cols-12"
+      >
+        <motion.div variants={fadeUp} className="lg:col-span-4">
+          <Logo light />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{company.tagline}</p>
+        </motion.div>
 
-          <div className="lg:col-span-2">
-            <h3 className="footer-heading">Quick Links</h3>
-            <ul className="space-y-1">
-              {nav.map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path} className="footer-link">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 min-w-0">
-            <h3 className="footer-heading">Contact</h3>
-            <ul className="space-y-4">
-              <li>
-                <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(contact.address)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex gap-3 text-sm text-white/60 hover:text-white transition-colors group"
-                >
-                  <MapPinIcon className="w-5 h-5 text-[#E4271F] shrink-0 mt-0.5" />
-                  <span className="leading-relaxed break-words">{contact.address}</span>
-                  <ArrowUpRightIcon className="w-4 h-4 shrink-0 opacity-0 group-hover:opacity-60 transition-opacity hidden sm:block" />
-                </a>
+        <motion.div variants={fadeUp} className="lg:col-span-2">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E10600]">Company</h3>
+          <ul className="mt-4 space-y-2.5">
+            {nav.map((item) => (
+              <li key={item.path}>
+                <FooterLink to={item.path}>{item.label}</FooterLink>
               </li>
-              {contact.emails.map((e) => (
-                <li key={e}>
-                  <a href={`mailto:${e}`} className="flex gap-3 text-sm text-white/60 hover:text-white transition-colors">
-                    <EnvelopeIcon className="w-5 h-5 text-[#E4271F] shrink-0" />
-                    {e}
-                  </a>
-                </li>
-              ))}
-              {contact.phones.map((p) => (
-                <li key={p}>
-                  <a
-                    href={`tel:${p.replace(/\s/g, "")}`}
-                    className="flex gap-3 text-sm text-white/60 hover:text-white transition-colors"
-                  >
-                    <PhoneIcon className="w-5 h-5 text-[#E4271F] shrink-0" />
-                    {p}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </motion.div>
 
-          <div className="lg:col-span-3 sm:col-span-2">
-            <h3 className="footer-heading">Connect</h3>
-            <p className="text-sm text-white/55 leading-relaxed mb-5 max-w-xs">
-              New openings and visa updates — message us on WhatsApp for a fast response.
-            </p>
-            <a
-              href={contact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="footer-whatsapp inline-flex w-full sm:w-auto justify-center"
-            >
-              Chat on WhatsApp
-            </a>
-            <Link
-              to="/employers"
-              className="mt-3 inline-flex w-full sm:w-auto justify-center items-center gap-2 px-5 py-3 border border-white/20 text-[0.65rem] font-['Montserrat'] font-semibold uppercase tracking-[0.16em] text-white/80 hover:border-[#E4271F] hover:text-white transition-colors"
-            >
-              Partner With Us
-            </Link>
-          </div>
-        </div>
+        <motion.div variants={fadeUp} className="lg:col-span-3">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E10600]">Markets</h3>
+          <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+            {["European Union", "Middle East", "Ship building", "Engineering", "Health care"].map((market) => (
+              <li key={market} className="flex items-center gap-2">
+                <span className="h-1 w-1 bg-[#E10600]" />
+                {market}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
 
-        <div className="border-t border-white/[0.08] pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-white/40">
-          <p className="order-2 md:order-1">
-            © {year} {company.shortName} Consulting Pvt. Ltd. All rights reserved.
+        <motion.div variants={fadeUp} className="lg:col-span-3">
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-[#E10600]">Kochi office</h3>
+          <ul className="mt-4 space-y-3 text-sm text-white/70">
+            <li>
+              <motion.a
+                whileHover={hover}
+                href={`https://maps.google.com/?q=${encodeURIComponent(contact.address)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex gap-2 leading-relaxed transition-colors duration-300 hover:text-white"
+              >
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#E10600]" />
+                {contact.address}
+              </motion.a>
+            </li>
+            {contact.emails.map((email) => (
+              <li key={email}>
+                <motion.a
+                  whileHover={hover}
+                  href={`mailto:${email}`}
+                  className="flex gap-2 transition-colors duration-300 hover:text-white"
+                >
+                  <EnvelopeIcon className="h-4 w-4 shrink-0 text-[#E10600]" />
+                  {email}
+                </motion.a>
+              </li>
+            ))}
+            {contact.phones.map((phone) => (
+              <li key={phone}>
+                <motion.a
+                  whileHover={hover}
+                  href={`tel:${phone.replace(/\s/g, "")}`}
+                  className="flex gap-2 transition-colors duration-300 hover:text-white"
+                >
+                  <PhoneIcon className="h-4 w-4 shrink-0 text-[#E10600]" />
+                  {phone}
+                </motion.a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      </motion.div>
+
+      <div className="relative border-t border-white/10">
+        <div className="container-custom flex flex-col gap-2 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {company.name}. All rights reserved.
           </p>
-          <p className="order-1 md:order-2 flex flex-wrap gap-x-4 gap-y-1">
-            <button type="button" className="hover:text-white/70 transition-colors">
-              Privacy Policy
-            </button>
-            <span className="hidden sm:inline text-white/20">·</span>
-            <button type="button" className="hover:text-white/70 transition-colors">
-              Terms of Service
-            </button>
-          </p>
+          <p>{company.badge}</p>
         </div>
       </div>
     </footer>

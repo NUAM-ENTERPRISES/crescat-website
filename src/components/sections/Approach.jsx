@@ -44,7 +44,7 @@ const Approach = () => {
 
               <div className="relative mx-auto mb-8">
                 <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#1A2E2A] to-[#3D5C56] flex items-center justify-center mx-auto shadow-xl shadow-[#1A2E2A]/15 group-hover:shadow-[#C9A962]/20 transition-shadow duration-500">
-                  <span className="text-2xl font-serif text-[#C9A962]">{idx + 1}</span>
+                  <span className="text-2xl font-['Montserrat'] text-[#C9A962]">{idx + 1}</span>
                 </div>
                 <div className="absolute inset-0 rounded-full border border-[#C9A962]/20 scale-125 opacity-0 group-hover:opacity-100 transition-all duration-500" />
               </div>
@@ -69,7 +69,7 @@ const Approach = () => {
             <div className="flex justify-center mb-6">
               <span className="text-[#C9A962] text-2xl">✦</span>
             </div>
-            <p className="text-[#1A2E2A] text-xl md:text-2xl leading-relaxed font-serif italic font-light">
+            <p className="text-[#1A2E2A] text-xl md:text-2xl leading-relaxed font-['Montserrat'] italic font-light">
               {approach.reassurance}
             </p>
           </div>

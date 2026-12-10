@@ -45,7 +45,7 @@ const FAQ = () => {
                 onClick={() => toggle(idx)}
                 className="w-full flex items-center justify-between p-6 md:p-7 text-left group"
               >
-                <span className="font-medium text-white pr-4 text-lg font-serif">
+                <span className="font-medium text-white pr-4 text-lg font-['Montserrat']">
                   {item.question}
                 </span>
                 <div

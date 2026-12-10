@@ -1,120 +1,235 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import PageMasthead, { RedClose } from "../components/common/PageMasthead";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRightIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import MotionLink from "../components/common/MotionLink";
+import { RedClose } from "../components/common/PageMasthead";
 import { siteContent } from "../data/siteContent";
-import { easePremium } from "../utils/motion";
+import { easePremium, fadeUp } from "../utils/motion";
 
 const ServicesPage = () => {
-  const { premiumServices } = siteContent;
+  const reduce = useReducedMotion();
+  const { premiumServices, keyServicesIntro } = siteContent;
   const { items } = premiumServices;
   const [active, setActive] = useState(0);
   const service = items[active];
+  const words = premiumServices.title.split(" ");
+
+  const go = (step) => setActive((index) => (index + step + items.length) % items.length);
 
   return (
-    <div className="bg-white">
-      <PageMasthead
-        crumb="Services"
-        eyebrow={premiumServices.eyebrow}
-        title={premiumServices.title}
-        image={items[0].image}
-        imageAlt={items[0].title}
-      />
+    <div className="bg-white text-[#111111]">
+      <section className="overflow-hidden bg-[#111111] pt-[7.5rem] text-white sm:pt-[8.25rem]">
+        <div className="container-custom pb-14 pt-8 lg:pb-16">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-8 flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/50"
+          >
+            <Link to="/" className="hover:text-white">
+              Home
+            </Link>
+            <ChevronRightIcon className="h-3 w-3" aria-hidden />
+            <span className="text-white">Services</span>
+          </nav>
 
-      <section className="bg-[#0A0A0A] text-white">
-        <div className="container-custom py-16 md:py-24">
-          <div className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="grid items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <motion.p
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: easePremium }}
+                className="inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.2em] text-[#E10600]"
+              >
+                <motion.span
+                  className="inline-block h-px w-8 origin-left bg-[#E10600]"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.6, ease: easePremium }}
+                />
+                {premiumServices.eyebrow}
+              </motion.p>
+              <h1 className="mt-4 text-[clamp(2.6rem,5.4vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-white">
+                {words.map((word, index) => (
+                  <span key={`${word}-${index}`} className="mr-[0.22em] inline-block overflow-hidden align-bottom">
+                    <motion.span
+                      className="inline-block"
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={{ y: "0%" }}
+                      transition={{ duration: 0.7, delay: 0.08 + index * 0.06, ease: easePremium }}
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+            </div>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25, ease: easePremium }}
+              className="lg:col-span-5"
+            >
+              <p className="text-sm leading-7 text-white/70 sm:text-base">{keyServicesIntro}</p>
+              <p className="mt-5 font-['Manrope'] text-sm font-extrabold tracking-[0.16em] text-white">
+                <span className="text-[#E10600]">{String(items.length).padStart(2, "0")}</span>
+                <span className="ml-3 text-white/50">services on this desk</span>
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F3F3F3]">
+        <div className="container-custom py-10 md:py-14">
+          <div className="hidden h-[28rem] gap-2 lg:flex">
             {items.map((item, index) => {
-              const selected = index === active;
+              const open = index === active;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
                   onClick={() => setActive(index)}
-                  aria-pressed={selected}
-                  className={`shrink-0 border px-3.5 py-2 font-['Montserrat'] text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    selected
-                      ? "border-[#E4271F] bg-[#E4271F] text-white"
-                      : "border-white/15 text-white/70"
-                  }`}
+                  aria-pressed={open}
+                  animate={{ flexGrow: open ? 5.4 : 1 }}
+                  transition={{ duration: reduce ? 0 : 0.55, ease: easePremium }}
+                  className="relative h-full min-w-0 basis-0 overflow-hidden bg-[#111111] text-left"
                 >
-                  {item.title}
-                </button>
+                  <motion.img
+                    src={item.image}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    animate={{ scale: open ? 1 : 1.12, opacity: open ? 1 : 0.55 }}
+                    transition={{ duration: 0.6, ease: easePremium }}
+                  />
+                  <span className={`absolute inset-0 transition-colors duration-500 ${open ? "bg-[#111111]/25" : "bg-[#111111]/60"}`} />
+                  <motion.span
+                    className="absolute top-0 left-0 h-1 bg-[#E10600]"
+                    initial={false}
+                    animate={{ width: open ? "100%" : "0%" }}
+                    transition={{ duration: 0.45, ease: easePremium }}
+                  />
+                  {open ? (
+                    <span className="absolute bottom-5 left-5 bg-white px-3 py-2 text-sm font-extrabold text-[#111111]">
+                      {item.title}
+                    </span>
+                  ) : (
+                    <span className="absolute inset-0 flex flex-col items-center justify-between py-5">
+                      <span className="text-xs font-extrabold text-[#E10600]">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="origin-center -rotate-90 whitespace-nowrap text-sm font-extrabold tracking-wide text-white">
+                        {item.title}
+                      </span>
+                      <span className="h-6 w-px bg-white/40" />
+                    </span>
+                  )}
+                </motion.button>
               );
             })}
           </div>
 
-          <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="hidden lg:col-span-4 lg:block">
-              <ul className="border-t border-white/10">
-                {items.map((item, index) => {
-                  const selected = index === active;
-                  return (
-                    <li key={item.id} className="border-b border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => setActive(index)}
-                        aria-pressed={selected}
-                        className={`flex w-full items-baseline gap-4 py-4 text-left transition-colors ${
-                          selected ? "text-white" : "text-white/45 hover:text-white/80"
-                        }`}
+          <div className="flex flex-col gap-2 lg:hidden">
+            {items.map((item, index) => {
+              const open = index === active;
+              return (
+                <div key={item.id} className="overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-pressed={open}
+                    className="flex w-full items-center gap-3 text-left"
+                  >
+                    <img src={item.image} alt="" className="h-16 w-20 shrink-0 object-cover" />
+                    <span className="min-w-0 flex-1 py-3 pr-3">
+                      <span className={`block text-[0.65rem] font-extrabold ${open ? "text-[#E10600]" : "text-[#8A8A8A]"}`}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="block text-sm font-extrabold leading-snug">{item.title}</span>
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: easePremium }}
+                        className="overflow-hidden"
                       >
-                        <span
-                          className={`w-8 shrink-0 font-['Montserrat'] text-xs font-bold ${
-                            selected ? "text-[#E4271F]" : "text-white/30"
-                          }`}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="font-['Montserrat'] text-sm font-bold uppercase tracking-[0.05em]">
-                          {item.title}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+                        <p className="border-t border-[#E6E6E6] px-4 py-4 text-sm leading-[1.75] text-[#5A5A5A]">
+                          {item.description}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
 
-            <div className="lg:col-span-8">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#1a1a1a]">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={service.id}
-                    src={service.image}
-                    alt={service.title}
-                    initial={{ opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45, ease: easePremium }}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8">
-                  <p className="font-['Montserrat'] text-xs font-bold tracking-[0.22em] text-[#ff6b63]">
-                    {String(active + 1).padStart(2, "0")}
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={service.id}
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4, ease: easePremium }}
+              aria-live="polite"
+              className="relative mt-3 hidden overflow-hidden bg-white lg:block"
+            >
+              <span className="pointer-events-none absolute -top-4 right-6 font-['Manrope'] text-[8rem] font-extrabold leading-none text-[#F3F3F3]">
+                {String(active + 1).padStart(2, "0")}
+              </span>
+              <div className="relative grid gap-8 p-8 xl:grid-cols-12 xl:p-10">
+                <div className="xl:col-span-4">
+                  <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-[#E10600]">
+                    {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
                   </p>
-                  <h2 className="mt-2 font-['Montserrat'] text-2xl font-extrabold uppercase tracking-wide sm:text-3xl">
-                    {service.title}
-                  </h2>
+                  <h2 className="mt-3 text-[clamp(1.8rem,2.6vw,2.6rem)] leading-tight">{service.title}</h2>
+                  <div className="mt-6 flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => go(-1)}
+                      className="border border-[#E6E6E6] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] hover:border-[#E10600] hover:text-[#E10600]"
+                    >
+                      Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => go(1)}
+                      className="border border-[#E6E6E6] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] hover:border-[#E10600] hover:text-[#E10600]"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+                <div className="xl:col-span-8">
+                  <p className="max-w-3xl text-sm leading-[1.85] text-[#3A3A3A] sm:text-base">{service.description}</p>
+                  <div className="mt-6">
+                    <MotionLink to="/contact" className="btn-red btn-shine gap-2" fullWidthMobile={false}>
+                      Talk about this service
+                      <ArrowRightIcon className="h-4 w-4" />
+                    </MotionLink>
+                  </div>
                 </div>
               </div>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={service.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.35, ease: easePremium }}
-                  className="mt-6 max-w-3xl text-sm leading-[1.8] text-white/75 sm:text-base"
-                >
-                  {service.description}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-          </div>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </section>
+
+      <motion.section
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="bg-white lg:hidden"
+      >
+        <div className="container-custom py-8">
+          <MotionLink to="/contact" className="btn-red btn-shine gap-2">
+            Talk about this service
+            <ArrowRightIcon className="h-4 w-4" />
+          </MotionLink>
+        </div>
+      </motion.section>
 
       <RedClose />
     </div>

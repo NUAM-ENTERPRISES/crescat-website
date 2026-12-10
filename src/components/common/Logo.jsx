@@ -1,26 +1,19 @@
 import { Link } from "react-router-dom";
 
-const Logo = ({ light = false, className = "" }) => {
-  const textColor = light ? "text-white" : "text-[#0D0D0D]";
-
-  return (
-    <Link to="/" className={`inline-flex items-center gap-0.5 ${className}`}>
-      <span
-        className={`font-['Montserrat'] text-2xl md:text-3xl font-extrabold tracking-tight ${textColor}`}
-      >
-        CR
-        <span className="relative inline-block">
-          <span className="opacity-0">E</span>
-          <span className="absolute inset-0 flex flex-col justify-center gap-[3px] py-1">
-            <span className="block h-[3px] w-[0.65em] bg-[#E4271F]" />
-            <span className="block h-[3px] w-[0.65em] bg-[#E4271F]" />
-            <span className="block h-[3px] w-[0.65em] bg-[#E4271F]" />
-          </span>
-        </span>
-        SCAT
+const Logo = ({ light = false, className = "" }) => (
+  <Link to="/" className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#E10600] text-[0.7rem] font-extrabold tracking-tight text-white">
+      CR
+    </span>
+    <span className="leading-none">
+      <span className={`block font-['Manrope'] text-lg font-extrabold tracking-tight ${light ? "text-white" : "text-[#111111]"}`}>
+        CRESCAT
       </span>
-    </Link>
-  );
-};
+      <span className={`mt-0.5 block text-[0.58rem] font-semibold uppercase tracking-[0.16em] ${light ? "text-white/55" : "text-[#6B6B6B]"}`}>
+        Consulting
+      </span>
+    </span>
+  </Link>
+);
 
 export default Logo;

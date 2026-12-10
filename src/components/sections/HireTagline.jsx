@@ -7,7 +7,7 @@ const HireTagline = () => {
   return (
     <section className="relative py-12 sm:py-16 md:py-20 bg-white overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04] overflow-hidden">
-        <span className="font-['Montserrat'] text-[clamp(3rem,20vw,12rem)] font-extrabold uppercase text-[#0A0A0A] whitespace-nowrap">
+        <span className="font-['Montserrat'] text-[clamp(3rem,20vw,12rem)] font-extrabold uppercase text-[#111111] whitespace-nowrap">
           CRESCAT
         </span>
       </div>
@@ -20,7 +20,7 @@ const HireTagline = () => {
           className="max-w-4xl mx-auto text-center px-1"
         >
           <div className="red-bar mx-auto mb-6 sm:mb-8" />
-          <p className="font-['Montserrat'] text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-[#0A0A0A] leading-snug">
+          <p className="font-['Montserrat'] text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-[#111111] leading-snug">
             {company.hireTagline}
           </p>
         </motion.div>

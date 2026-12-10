@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import Header from "./Header";
 import Footer from "./Footer";
 import Loader from "../components/common/Loader";
@@ -8,32 +8,31 @@ import ScrollToTop from "../components/common/ScrollToTop";
 import PageTransition from "../components/common/PageTransition";
 
 const Layout = () => {
+  const reduce = useReducedMotion();
   const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsInitialLoad(false), 1000);
+    const timer = setTimeout(() => setIsInitialLoad(false), reduce ? 350 : 1250);
     return () => clearTimeout(timer);
-  }, []);
+  }, [reduce]);
 
   return (
-    <div className="bg-white min-h-screen">
-      <AnimatePresence mode="wait">
+    <div className="min-h-screen bg-white">
+      {!isInitialLoad && (
+        <>
+          <ScrollToTop />
+          <Header />
+          <main className="overflow-x-clip pb-20 sm:pb-0 safe-bottom">
+            <PageTransition />
+          </main>
+          <Footer />
+          <WhatsAppWidget />
+        </>
+      )}
+
+      <AnimatePresence>
         {isInitialLoad && <Loader key="global-loader" />}
       </AnimatePresence>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: isInitialLoad ? 0 : 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <ScrollToTop />
-        <Header />
-        <main className="overflow-x-clip pb-20 sm:pb-0 safe-bottom">
-          <PageTransition />
-        </main>
-        <Footer />
-        <WhatsAppWidget />
-      </motion.div>
     </div>
   );
 };

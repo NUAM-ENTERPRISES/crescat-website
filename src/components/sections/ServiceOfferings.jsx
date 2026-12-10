@@ -58,7 +58,7 @@ const ServiceOfferings = ({ limit, showViewAll = false }) => {
                     </motion.div>
                     <ArrowUpRightIcon className="w-4 h-4 text-[#E4271F] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                  <h3 className="font-['Montserrat'] text-sm font-bold uppercase tracking-wide mb-3 text-[#0A0A0A]">
+                  <h3 className="font-['Montserrat'] text-sm font-bold uppercase tracking-wide mb-3 text-[#111111]">
                     {item.title}
                   </h3>
                   <p className="text-sm text-[var(--crescat-gray)] leading-relaxed flex-1">

@@ -1,37 +1,66 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { siteContent } from "../../data/siteContent";
 import { easePremium } from "../../utils/motion";
 
+const letters = "CRESCAT".split("");
+
 const Loader = () => {
+  const reduce = useReducedMotion();
+
   return (
     <motion.div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Crescat Consulting"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.02 }}
-      transition={{ duration: 0.55, ease: easePremium }}
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0A0A0A] overflow-hidden"
+      exit={
+        reduce
+          ? { opacity: 0, transition: { duration: 0.25 } }
+          : { scaleY: 0, transition: { duration: 0.7, ease: easePremium } }
+      }
+      style={{ transformOrigin: "top" }}
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#111111]"
     >
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full bg-[#E4271F]/10 blur-3xl"
-        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.55, 0.3] }}
-        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <div className="relative flex flex-col items-center gap-8">
-        <motion.div
-          initial={{ letterSpacing: "0.5em", opacity: 0 }}
-          animate={{ letterSpacing: "0.2em", opacity: 1 }}
-          transition={{ duration: 0.8, ease: easePremium }}
-          className="font-['Montserrat'] text-2xl md:text-3xl font-extrabold text-white"
+      <div className="flex items-center gap-3">
+        <motion.span
+          className="grid h-12 w-12 place-items-center bg-[#E10600] text-sm font-extrabold text-white"
+          initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.45, ease: easePremium }}
         >
-          CRESCAT
-        </motion.div>
-        <div className="w-48 h-0.5 bg-white/10 overflow-hidden rounded-full">
-          <motion.div
-            className="h-full bg-gradient-to-r from-[#E4271F] via-[#ff6b63] to-[#E4271F]"
-            initial={{ width: "0%", x: "-100%" }}
-            animate={{ width: "100%", x: "0%" }}
-            transition={{ duration: 0.95, ease: easePremium }}
-          />
-        </div>
+          CR
+        </motion.span>
+        <p className="font-['Manrope'] text-[2rem] font-extrabold tracking-tight text-white">
+          {letters.map((letter, index) => (
+            <span key={`${letter}-${index}`} className="inline-block overflow-hidden align-bottom">
+              <motion.span
+                className={`inline-block ${index >= 4 ? "text-[#E10600]" : "text-white"}`}
+                initial={reduce ? false : { y: "120%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 0.5, delay: 0.12 + index * 0.045, ease: easePremium }}
+              >
+                {letter}
+              </motion.span>
+            </span>
+          ))}
+        </p>
       </div>
+      <div className="mt-7 h-0.5 w-40 overflow-hidden bg-white/10">
+        <motion.div
+          className="h-full origin-left bg-[#E10600]"
+          initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.95, delay: 0.2, ease: easePremium }}
+        />
+      </div>
+      <motion.p
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.45, duration: 0.4 }}
+        className="mt-4 text-[0.65rem] font-semibold tracking-[0.18em] text-white/50 uppercase"
+      >
+        {siteContent.company.badge}
+      </motion.p>
     </motion.div>
   );
 };

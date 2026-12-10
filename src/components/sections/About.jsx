@@ -92,7 +92,7 @@ const About = () => {
                         <span className="shrink-0 font-mono text-[0.6875rem] sm:text-xs font-bold text-[#E4271F] pt-0.5 sm:pt-0">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="font-['Montserrat'] text-[0.8125rem] sm:text-sm md:text-base font-bold uppercase sm:tracking-wide text-[#0A0A0A] group-hover:text-[#E4271F] transition-colors leading-snug break-words [overflow-wrap:anywhere]">
+                        <h3 className="font-['Montserrat'] text-[0.8125rem] sm:text-sm md:text-base font-bold uppercase sm:tracking-wide text-[#111111] group-hover:text-[#E4271F] transition-colors leading-snug break-words [overflow-wrap:anywhere]">
                           {industry.title}
                         </h3>
                       </div>
@@ -102,7 +102,7 @@ const About = () => {
                         className="shrink-0 w-11 h-11 sm:w-10 sm:h-10 border border-[var(--crescat-border)] flex items-center justify-center self-center group-hover:border-[#E4271F]/40 bg-white"
                         aria-hidden
                       >
-                        <ChevronDownIcon className="w-5 h-5 text-[#0A0A0A]" />
+                        <ChevronDownIcon className="w-5 h-5 text-[#111111]" />
                       </motion.span>
                     </button>
 

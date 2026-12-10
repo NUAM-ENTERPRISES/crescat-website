@@ -29,7 +29,7 @@ const KeyServices = ({ showViewAll = false, limit }) => {
                   {String(idx + 1).padStart(2, "0")}
                 </motion.div>
                 <div>
-                  <h3 className="font-['Montserrat'] text-[0.8125rem] font-bold uppercase mb-2 text-[#0A0A0A] tracking-wide">
+                  <h3 className="font-['Montserrat'] text-[0.8125rem] font-bold uppercase mb-2 text-[#111111] tracking-wide">
                     {service.title}
                   </h3>
                   <p className="text-sm text-[var(--crescat-gray)] leading-relaxed">

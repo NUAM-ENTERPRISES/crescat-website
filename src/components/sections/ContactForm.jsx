@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { siteContent } from "../../data/siteContent";
 import { easePremium } from "../../utils/motion";
 
 const initial = { fullName: "", email: "", subject: "", message: "" };
 
-const ContactForm = ({ showIntro = true, framed = true }) => {
+const quickSubjects = ["Recruitment enquiry", "Employer partnership", "Candidate support"];
+
+const ContactForm = ({ showIntro = true, framed = true, showQuickSubjects = false }) => {
+  const reduce = useReducedMotion();
   const { contact } = siteContent;
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState({});
@@ -50,7 +53,7 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.6, ease: easePremium }}
@@ -58,7 +61,7 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
     >
       <div className={`mb-8 sm:mb-10 text-center lg:text-left ${showIntro ? "" : "hidden"}`}>
         <p className="section-eyebrow mb-3">Message with me</p>
-        <h2 className="font-['Montserrat'] text-2xl sm:text-3xl font-bold text-[#0A0A0A] mb-3">
+        <h2 className="font-['Montserrat'] text-2xl sm:text-3xl font-bold text-[#111111] mb-3">
           Send a message
         </h2>
         <p className="text-[var(--crescat-gray)] text-sm sm:text-base leading-relaxed max-w-lg mx-auto lg:mx-0">
@@ -70,11 +73,11 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 p-4 border border-[#25D366]/40 bg-[#25D366]/10 text-sm text-[#0A0A0A] leading-relaxed"
+          className="mb-6 border border-[#E6E6E6] bg-[#F3F3F3] p-4 text-sm leading-relaxed text-[#111111]"
           role="status"
         >
           Your email app should open with your message ready to send. If it didn&apos;t open, email us at{" "}
-          <a href={`mailto:${contact.emails[0]}`} className="text-[#E4271F] font-semibold hover:underline">
+          <a href={`mailto:${contact.emails[0]}`} className="font-semibold text-[#E10600] hover:underline">
             {contact.emails[0]}
           </a>
           .
@@ -88,7 +91,7 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
       >
         <motion.div className="form-group">
           <label htmlFor="contact-fullName" className="form-label">
-            Full name <span className="text-[#E4271F]" aria-hidden>*</span>
+            Full name <span className="text-[#E10600]" aria-hidden>*</span>
           </label>
           <input
             id="contact-fullName"
@@ -111,7 +114,7 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
 
         <motion.div className="form-group">
           <label htmlFor="contact-email" className="form-label">
-            Email address <span className="text-[#E4271F]" aria-hidden>*</span>
+            Email address <span className="text-[#E10600]" aria-hidden>*</span>
           </label>
           <input
             id="contact-email"
@@ -132,9 +135,34 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
           )}
         </motion.div>
 
+        {showQuickSubjects && (
+          <div className="flex flex-wrap gap-2">
+            {quickSubjects.map((label) => {
+              const selected = form.subject === label;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    setForm((current) => ({ ...current, subject: label }));
+                    setErrors((err) => ({ ...err, subject: "" }));
+                    setSent(false);
+                  }}
+                  aria-pressed={selected}
+                  className={`px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ${
+                    selected ? "bg-[#111111] text-white" : "border border-[#E6E6E6] text-[#5A5A5A] hover:border-[#E10600] hover:text-[#E10600]"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <motion.div className="form-group">
           <label htmlFor="contact-subject" className="form-label">
-            Subject <span className="text-[#E4271F]" aria-hidden>*</span>
+            Subject <span className="text-[#E10600]" aria-hidden>*</span>
           </label>
           <input
             id="contact-subject"
@@ -156,7 +184,7 @@ const ContactForm = ({ showIntro = true, framed = true }) => {
 
         <motion.div className="form-group">
           <label htmlFor="contact-message" className="form-label">
-            Message <span className="text-[#E4271F]" aria-hidden>*</span>
+            Message <span className="text-[#E10600]" aria-hidden>*</span>
           </label>
           <textarea
             id="contact-message"

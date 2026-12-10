@@ -68,7 +68,7 @@ const Employers = () => {
                   transition={{ type: "spring", stiffness: 380, damping: 28 }}
                   className="pro-card h-full bg-white"
                 >
-                  <h3 className="font-['Montserrat'] text-sm font-bold uppercase tracking-wide text-[#0A0A0A] mb-3">
+                  <h3 className="font-['Montserrat'] text-sm font-bold uppercase tracking-wide text-[#111111] mb-3">
                     {item.title}
                   </h3>
                   <p className="text-sm text-[var(--crescat-gray)] leading-relaxed">{item.description}</p>

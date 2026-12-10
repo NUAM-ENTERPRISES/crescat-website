@@ -1,20 +1,27 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
 :root {
-  --crescat-red: #e4271f;
-  --crescat-red-dark: #c41f18;
-  --crescat-red-soft: rgba(228, 39, 31, 0.08);
-  --crescat-black: #0a0a0a;
-  --crescat-charcoal: #1a1a1a;
-  --crescat-gray: #5c5c5c;
+  --crescat-red: #e10600;
+  --crescat-red-dark: #b80500;
+  --crescat-red-soft: rgba(225, 6, 0, 0.08);
+  --crescat-black: #111111;
+  --crescat-charcoal: #1f1f1f;
+  --crescat-gray: #5a5a5a;
   --crescat-muted: #8a8a8a;
-  --crescat-border: #e5e5e5;
-  --crescat-surface: #f7f7f7;
+  --crescat-border: #e6e6e6;
+  --crescat-surface: #f3f3f3;
+  --crescat-cream: #ffffff;
+  --crescat-ink: #111111;
+  --crescat-forest: #111111;
   --crescat-whatsapp: #25d366;
-  --shadow-soft: 0 4px 24px rgba(10, 10, 10, 0.06);
-  --shadow-card: 0 12px 48px rgba(10, 10, 10, 0.08);
-  --shadow-red: 0 8px 32px rgba(228, 39, 31, 0.22);
+  --shadow-soft: 0 4px 24px rgba(17, 17, 17, 0.06);
+  --shadow-card: 0 12px 40px rgba(17, 17, 17, 0.08);
+  --shadow-red: 0 8px 24px rgba(225, 6, 0, 0.22);
 }
 
 @layer base {
@@ -23,8 +30,8 @@
   }
 
   body {
-    font-family: "Open Sans", system-ui, sans-serif;
-    background-color: #fff;
+    font-family: "Inter", system-ui, sans-serif;
+    background-color: #ffffff;
     color: var(--crescat-black);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -34,9 +41,9 @@
   h2,
   h3,
   h4 {
-    font-family: "Montserrat", system-ui, sans-serif;
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   ::selection {
@@ -75,13 +82,14 @@
     gap: 0.5rem;
     background-color: var(--crescat-red);
     color: white;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 600;
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 0.95rem 2rem;
     border: none;
+    border-radius: 2px;
     box-shadow: var(--shadow-red);
     transition:
       background-color 0.25s ease,
@@ -92,7 +100,7 @@
   .btn-red:hover {
     background-color: var(--crescat-red-dark);
     transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(228, 39, 31, 0.35);
+    box-shadow: 0 12px 32px rgba(225, 6, 0, 0.28);
   }
 
   .btn-red:active {
@@ -106,7 +114,8 @@
     gap: 0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.45);
     color: white;
-    font-family: "Montserrat", sans-serif;
+    border-radius: 2px;
+    font-family: "Inter", sans-serif;
     font-weight: 600;
     font-size: 0.75rem;
     letter-spacing: 0.14em;
@@ -127,14 +136,15 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 2px solid var(--crescat-red);
+    border: 1px solid var(--crescat-red);
     color: var(--crescat-red);
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-weight: 600;
     font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 0.75rem 1.75rem;
+    border-radius: 2px;
     background: transparent;
     transition: all 0.25s ease;
   }
@@ -171,23 +181,25 @@
   }
 
   .section-eyebrow {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--crescat-red);
   }
 
   .section-eyebrow-light {
-    color: #ff6b63;
+    color: #ffb4b0;
   }
 
   .section-title {
-    font-size: clamp(1.875rem, 3.5vw, 2.75rem);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    line-height: 1.15;
+    font-family: "Manrope", "Inter", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    text-transform: none;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     color: var(--crescat-black);
   }
 
@@ -209,7 +221,8 @@
   .red-bar {
     width: 3.5rem;
     height: 3px;
-    background: linear-gradient(90deg, var(--crescat-red), #ff6b63);
+    background: #e10600;
+    border-radius: 2px;
   }
 
   .pro-card {
@@ -238,7 +251,7 @@
   }
 
   .pro-card:hover {
-    border-color: rgba(228, 39, 31, 0.35);
+    border-color: rgba(22, 101, 52, 0.35);
     box-shadow: var(--shadow-card);
     transform: translateY(-4px);
   }
@@ -273,7 +286,7 @@
   }
 
   .service-card:hover {
-    border-color: rgba(228, 39, 31, 0.35);
+    border-color: rgba(22, 101, 52, 0.35);
     box-shadow: var(--shadow-card);
     transform: translateY(-4px);
   }
@@ -318,7 +331,7 @@
   }
 
   .hero-title-accent {
-    background: linear-gradient(90deg, var(--crescat-red), #ff5a52);
+    background: #e10600;
     height: 3px;
     width: 4.5rem;
     margin-left: auto;
@@ -341,7 +354,7 @@
   .nav-link {
     position: relative;
     padding-bottom: 0.35rem;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.22em;
@@ -386,7 +399,7 @@
   }
 
   .stat-value {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 800;
     line-height: 1;
@@ -407,11 +420,11 @@
 
   .footer-accent {
     height: 4px;
-    background: linear-gradient(90deg, var(--crescat-red), #ff6b63, var(--crescat-red));
+    background: #e10600;
   }
 
   .footer-heading {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.25em;
@@ -452,7 +465,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.85rem 1.5rem;
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.65rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -477,7 +490,7 @@
   }
 
   .form-label {
-    font-family: "Montserrat", sans-serif;
+    font-family: "Inter", sans-serif;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -495,6 +508,7 @@
     color: var(--crescat-black);
     background: #fff;
     border: 1px solid var(--crescat-border);
+    border-radius: 1rem;
     transition:
       border-color 0.2s ease,
       box-shadow 0.2s ease;
@@ -645,6 +659,36 @@
 
   .hero-trust-offset {
     padding-bottom: 9.5rem;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Manrope", "Inter", system-ui, sans-serif !important;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
 

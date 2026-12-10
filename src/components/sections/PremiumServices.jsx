@@ -51,7 +51,7 @@ const PremiumServices = () => {
 
                 <div className={reversed ? "lg:[direction:ltr]" : ""}>
                   <p className="section-eyebrow mb-2 sm:mb-3">{premiumServices.eyebrow}</p>
-                  <h3 className="font-['Montserrat'] text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-wide text-[#0A0A0A] mb-4 sm:mb-5 leading-snug">
+                  <h3 className="font-['Montserrat'] text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-wide text-[#111111] mb-4 sm:mb-5 leading-snug">
                     {service.title}
                   </h3>
                   <p className="text-[var(--crescat-gray)] leading-relaxed text-sm sm:text-base">

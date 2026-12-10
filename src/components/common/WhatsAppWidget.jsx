@@ -39,7 +39,7 @@ const WhatsAppWidget = () => {
             >
               <XMarkIcon className="w-4 h-4" />
             </button>
-            <p className="font-['Montserrat'] font-bold text-[#0A0A0A] text-sm pr-8 mb-1">
+            <p className="font-['Montserrat'] font-bold text-[#111111] text-sm pr-8 mb-1">
               New Openings
             </p>
             <p className="text-xs text-[var(--crescat-muted)] mb-4">Chat with our recruitment desk</p>
