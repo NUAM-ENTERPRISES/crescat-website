@@ -309,33 +309,26 @@ const Home = () => {
             </p>
           </motion.div>
 
-          <ol className="grid border border-[var(--crescat-border)] bg-white md:grid-cols-2">
-            {keyServices.map((service, index) => {
-              const lastRowStart =
-                keyServices.length - (keyServices.length % 2 === 0 ? 2 : 1);
-              const isLast = index === keyServices.length - 1;
-              return (
+          <ol className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+            {keyServices.map((service, index) => (
               <li
                 key={service.title}
-                className={`group border-b border-[var(--crescat-border)] bg-white p-6 transition-colors hover:bg-[var(--crescat-surface)] md:p-8 ${
-                  index % 2 === 0 && !isLast ? "md:border-r" : ""
-                } ${isLast ? "border-b-0" : ""} ${index >= lastRowStart ? "md:border-b-0" : ""}`}
+                className="group flex h-full flex-col border border-[var(--crescat-border)] bg-white p-3.5 transition-colors hover:bg-[var(--crescat-surface)] sm:p-6 lg:p-8"
               >
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="font-['Montserrat'] text-xs font-bold text-[#E4271F]">
+                <div className="mb-2.5 flex items-center gap-2 sm:mb-3 sm:gap-3">
+                  <span className="font-['Montserrat'] text-[0.65rem] font-bold text-[#E4271F] sm:text-xs">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="h-px flex-1 bg-[var(--crescat-border)] transition-colors group-hover:bg-[#E4271F]/40" />
                 </div>
-                <h3 className="font-['Montserrat'] text-sm font-bold uppercase tracking-[0.06em] text-[#0A0A0A]">
+                <h3 className="font-['Montserrat'] text-[0.7rem] font-bold uppercase leading-snug tracking-[0.04em] text-[#0A0A0A] sm:text-sm sm:tracking-[0.06em]">
                   {service.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--crescat-gray)]">
+                <p className="mt-2 text-[0.75rem] leading-relaxed text-[var(--crescat-gray)] sm:text-sm">
                   {service.description}
                 </p>
               </li>
-              );
-            })}
+            ))}
           </ol>
 
           <div className="mt-10 flex sm:mt-12">
