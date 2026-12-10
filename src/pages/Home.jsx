@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import MotionLink from "../components/common/MotionLink";
 import CountUp from "../components/common/CountUp";
@@ -18,6 +19,15 @@ const markets = [
   ["02", "Middle East", "Workforce supply for projects that need people on site, on schedule."],
 ];
 
+const rotatingLines = [
+  "for jobs overseas.",
+  "for Europe and the Middle East.",
+  "for licensed hiring abroad.",
+  "for roles that need people on site.",
+];
+
+const licensedName = "Ministry of External Affairs";
+
 const rise = (delay = 0, reduce = false) =>
   reduce
     ? {}
@@ -29,8 +39,58 @@ const rise = (delay = 0, reduce = false) =>
 
 const Home = () => {
   const reduce = useReducedMotion();
+  const [line, setLine] = useState(0);
+  const [typedCount, setTypedCount] = useState(reduce ? licensedName.length : 0);
   const { company, stats, industries, keyServices, keyServicesIntro } = siteContent;
-  const headline = "Hire qualified people for work abroad.".split(" ");
+
+  useEffect(() => {
+    if (reduce) {
+      setTypedCount(licensedName.length);
+      return undefined;
+    }
+
+    let count = 0;
+    let timer = 0;
+    let stopped = false;
+    const wait = (next, delay) => {
+      timer = window.setTimeout(() => {
+        if (!stopped) next();
+      }, delay);
+    };
+    const type = () => {
+      if (count < licensedName.length) {
+        count += 1;
+        setTypedCount(count);
+        wait(type, 42);
+        return;
+      }
+      wait(erase, 1400);
+    };
+    const erase = () => {
+      if (count > 0) {
+        count -= 1;
+        setTypedCount(count);
+        wait(erase, 28);
+        return;
+      }
+      wait(type, 420);
+    };
+
+    setTypedCount(0);
+    wait(type, 1100);
+    return () => {
+      stopped = true;
+      window.clearTimeout(timer);
+    };
+  }, [reduce]);
+
+  useEffect(() => {
+    if (reduce) return undefined;
+    const id = window.setInterval(() => {
+      setLine((current) => (current + 1) % rotatingLines.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [reduce]);
 
   return (
     <div className="bg-white text-[#111111]">
@@ -50,19 +110,38 @@ const Home = () => {
               {company.badge}
             </motion.p>
 
-            <h1 className="mt-5 max-w-xl text-[clamp(2.6rem,4.8vw,4.15rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-[#111111]">
-              {headline.map((word, index) => (
-                <span key={`${word}-${index}`} className="mr-[0.22em] inline-block overflow-hidden align-bottom">
-                  <motion.span
-                    className="inline-block"
-                    initial={reduce ? false : { y: "110%" }}
-                    animate={{ y: "0%" }}
-                    transition={{ duration: 0.75, delay: 0.12 + index * 0.045, ease: easePremium }}
-                  >
-                    {word}
-                  </motion.span>
+            <h1 className="mt-6 max-w-xl font-['Manrope'] text-[clamp(2.45rem,4.3vw,3.65rem)] leading-[1.08] font-extrabold tracking-[-0.035em]">
+              <span className="block overflow-hidden text-[#111111]">
+                <motion.span
+                  className="block"
+                  initial={reduce ? false : { y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{ duration: 0.7, delay: 0.12, ease: easePremium }}
+                >
+                  Recruiting people from India
+                </motion.span>
+              </span>
+              <span className="relative mt-1 grid overflow-hidden text-[#E10600]">
+                {rotatingLines.map((phrase) => (
+                  <span key={phrase} className="invisible col-start-1 row-start-1" aria-hidden>
+                    {phrase}
+                  </span>
+                ))}
+                <span className="relative col-start-1 row-start-1">
+                  <AnimatePresence>
+                    <motion.span
+                      key={rotatingLines[line]}
+                      className="absolute inset-0 block"
+                      initial={reduce ? false : { y: "40%", opacity: 0, filter: "blur(8px)" }}
+                      animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+                      exit={{ y: "-40%", opacity: 0, filter: "blur(8px)" }}
+                      transition={{ duration: 0.85, ease: easePremium }}
+                    >
+                      {rotatingLines[line]}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
-              ))}
+              </span>
             </h1>
 
             <motion.p {...rise(0.45, reduce)} className="mt-6 max-w-lg text-base leading-relaxed text-[#5A5A5A] sm:text-[1.05rem]">
@@ -113,7 +192,22 @@ const Home = () => {
               className="absolute -bottom-5 left-4 right-4 border border-white/10 bg-[#111111] px-5 py-4 text-white shadow-[0_18px_40px_rgba(17,17,17,0.28)] sm:left-6 sm:right-auto sm:max-w-xs"
             >
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-[#E10600]">Licensed desk</p>
-              <p className="mt-1 font-['Manrope'] text-lg font-extrabold leading-snug">Ministry of External Affairs</p>
+              <p className="mt-1 font-['Manrope'] text-lg font-extrabold leading-snug" aria-label={licensedName}>
+                <span className="relative block">
+                  <span className="invisible" aria-hidden>
+                    {licensedName}
+                  </span>
+                  <span className="absolute inset-0" aria-hidden>
+                    {licensedName.slice(0, typedCount)}
+                    <motion.span
+                      className="ml-0.5 inline-block w-[2px] bg-[#E10600] align-[-0.08em]"
+                      style={{ height: "0.9em" }}
+                      animate={reduce ? { opacity: 0 } : { opacity: [1, 1, 0, 0] }}
+                      transition={{ duration: 0.9, repeat: Infinity, ease: "linear", times: [0, 0.45, 0.5, 1] }}
+                    />
+                  </span>
+                </span>
+              </p>
             </motion.aside>
           </motion.div>
         </div>
