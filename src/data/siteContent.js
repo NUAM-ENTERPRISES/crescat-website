@@ -186,7 +186,7 @@ export const siteContent = {
       description:
         "We supply skilled candidates for the Shipping Building and Maintenance sector, ensuring expertise and dedication for the efficient construction and upkeep of ships and maritime infrastructure. Our professionals contribute to the longevity and seamless functioning of vessels and related facilities in the maritime industry.",
       image:
-        "https://images.unsplash.com/photo-1494412574643-6262c30975e9?w=1200&q=80",
+        "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1200&q=80",
     },
     {
       id: "logistics",
@@ -422,7 +422,7 @@ export const siteContent = {
         recruitmentNeeds:
           "Recruitment Needs: Shipbuilding companies require a diverse workforce, including naval architects, marine engineers, welders, electricians, and project managers. Recruitment companies assist in finding skilled professionals with expertise in naval engineering, ship design, and shipyard operations.",
         image:
-          "https://images.unsplash.com/photo-1494412574643-6262c30975e9?w=900&q=80",
+          "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=900&q=80",
       },
       {
         id: "engineering",

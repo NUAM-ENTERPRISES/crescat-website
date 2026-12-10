@@ -5,7 +5,7 @@ import { easePremium } from "../../utils/motion";
 
 const initial = { fullName: "", email: "", subject: "", message: "" };
 
-const ContactForm = () => {
+const ContactForm = ({ showIntro = true, framed = true }) => {
   const { contact } = siteContent;
   const [form, setForm] = useState(initial);
   const [errors, setErrors] = useState({});
@@ -56,7 +56,7 @@ const ContactForm = () => {
       transition={{ duration: 0.6, ease: easePremium }}
       className="w-full max-w-2xl mx-auto lg:max-w-none"
     >
-      <div className="mb-8 sm:mb-10 text-center lg:text-left">
+      <div className={`mb-8 sm:mb-10 text-center lg:text-left ${showIntro ? "" : "hidden"}`}>
         <p className="section-eyebrow mb-3">Message with me</p>
         <h2 className="font-['Montserrat'] text-2xl sm:text-3xl font-bold text-[#0A0A0A] mb-3">
           Send a message
@@ -81,7 +81,11 @@ const ContactForm = () => {
         </motion.p>
       )}
 
-      <form onSubmit={handleSubmit} className="pro-card !p-6 sm:!p-8 !shadow-[var(--shadow-card)] space-y-5 sm:space-y-6" noValidate>
+      <form
+        onSubmit={handleSubmit}
+        className={`${framed ? "pro-card !p-6 !shadow-[var(--shadow-card)] sm:!p-8" : ""} space-y-5 sm:space-y-6`}
+        noValidate
+      >
         <motion.div className="form-group">
           <label htmlFor="contact-fullName" className="form-label">
             Full name <span className="text-[#E4271F]" aria-hidden>*</span>
