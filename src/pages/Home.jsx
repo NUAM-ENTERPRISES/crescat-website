@@ -94,8 +94,24 @@ const Home = () => {
 
   return (
     <div className="bg-white text-[#111111]">
-      <section id="home" className="overflow-hidden border-b border-[#E6E6E6] pt-[7.5rem] sm:pt-[8.25rem]">
-        <div className="container-custom grid items-center gap-12 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
+      <section id="home" className="overflow-hidden border-b border-[#E6E6E6]">
+        <div className="relative pt-[7.5rem] sm:pt-[8.25rem]">
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <motion.img
+              src={heroSrc(1920)}
+              srcSet={`${heroSrc(800)} 800w, ${heroSrc(1280)} 1280w, ${heroSrc(1920)} 1920w`}
+              sizes="100vw"
+              alt=""
+              fetchPriority="high"
+              className="h-full w-full object-cover object-[center_30%]"
+              initial={reduce ? false : { scale: 1.08 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.6, ease: easePremium }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/72 to-white/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-white/55" />
+          </div>
+        <div className="relative container-custom grid items-center gap-12 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div>
             <motion.p
               {...rise(0.05, reduce)}
@@ -211,8 +227,9 @@ const Home = () => {
             </motion.aside>
           </motion.div>
         </div>
+        </div>
 
-        <div className="mt-8 border-t border-[#E6E6E6] bg-[#F3F3F3] sm:mt-10">
+        <div className="relative border-t border-[#E6E6E6] bg-[#F3F3F3]">
           <dl className="mx-auto grid max-w-[76rem] grid-cols-2 lg:grid-cols-4">
             {stats.map((item, index) => {
               const numeric = /^\d/.test(item.value);
